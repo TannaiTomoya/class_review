@@ -8,7 +8,7 @@ class Customer:
     def full_name(self):
         return f"{self.first_name} {self.family_name}"
 
-    # C-3 年齢に応じた入場料を計算
+    # C-3 年齢に応じた入場料
     def entry_fee(self):
         if self.age < 20:
             return 1000
@@ -17,11 +17,12 @@ class Customer:
         else:
             return 1200
 
-    # C-4 顧客情報をCSV形式で取得
+    # C-4 顧客情報をCSV形式で取得（f文字列版）
     def info_csv(self):
-        return str(self.full_name()) + "," + str(self.age) + "," + str(self.entry_fee())
+        return f"{self.full_name()},{self.age},{self.entry_fee()}"
 
 
+# --- 実行コード ---
 if __name__ == "__main__":
     ken = Customer(first_name="Ken", family_name="Tanaka", age=15)
     tom = Customer(first_name="Tom", family_name="Ford", age=57)
